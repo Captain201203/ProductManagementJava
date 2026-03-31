@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<body>
+    <div layout:fragment="content" class="text-center">
+        <div class="py-5">
+            <h1 class="display-4 text-success">🎉 Đặt hàng thành công!</h1>
+            <p class="lead">Cảm ơn bạn đã mua sắm. Đơn hàng của bạn đang được xử lý.</p>
+            <a th:href="@{/shop}" class="btn btn-primary mt-3">Tiếp tục mua hàng</a>
+        </div>
+    </div>
+</body>
+</html>

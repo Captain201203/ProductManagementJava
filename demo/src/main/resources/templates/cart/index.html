@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+    <div layout:fragment="content">
+        <h2 class="mb-4">Giỏ hàng của bạn</h2>
+        <div th:if="${#lists.isEmpty(cartItems)}" class="alert alert-warning">
+            Giỏ hàng trống. <a th:href="@{/products}">Tiếp tục mua sắm!</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(cartItems)}">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Tổng</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cartItems}">
+                        <td th:text="${item.product.name}">Sản phẩm</td>
+                        <td th:text="${item.product.price}">0</td>
+                        <td th:text="${item.quantity}">1</td>
+                        <td th:text="${item.product.price * item.quantity}">0</td>
+                        <td>
+                            <a th:href="@{/cart/remove/{id}(id=${item.id})}" class="btn btn-sm btn-outline-danger">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <h4>Tổng cộng: <span class="text-danger" th:text="${total}">0</span> VNĐ</h4>
+                <a th:href="@{/checkout}" class="btn btn-success btn-lg">Xác nhận đặt hàng ➔</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

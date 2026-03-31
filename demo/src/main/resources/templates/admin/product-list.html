@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý sản phẩm</h2>
+        <a th:href="@{/admin/products/add}" class="btn btn-primary">+ Thêm sản phẩm mới</a>
+    </div>
+
+    <table class="table table-hover shadow-sm border">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá (VNĐ)</th>
+                <th>Kho</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}"></td>
+                <td><img th:src="${p.imageUrl}" width="50" height="50" class="rounded"></td>
+                <td th:text="${p.name}" class="fw-bold"></td>
+                <td th:text="${p.category != null ? p.category.name : 'Chưa phân loại'}"></td>
+                <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${p.stock}"></td>
+                <td>
+                    <a th:href="@{/admin/products/edit/{id}(id=${p.id})}" class="btn btn-sm btn-warning">Sửa</a>
+                    <a th:href="@{/admin/products/delete/{id}(id=${p.id})}" 
+                       class="btn btn-sm btn-danger" 
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
